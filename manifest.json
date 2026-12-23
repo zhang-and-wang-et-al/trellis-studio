@@ -85,6 +85,34 @@
      "sha256": "46b7a747c2f217d9dad05d70bfdce673d1c4cc73e307db6723fef1b839741017"
     }
    ]
+  },
+  {
+   "path": "models/vae/trellis_2_texture_vae_bf16.safetensors",
+   "bytes": 948461364,
+   "sha256": "",
+   "complete": false,
+   "parts": [
+    {
+     "file": "teile/models/vae/trellis_2_texture_vae_bf16.safetensors.part0000",
+     "bytes": 94371840,
+     "sha256": "9a6c08536d23e8b0b76e9e70ecd0f54d338387f4e9b80979b0567542a6b6e516"
+    },
+    {
+     "file": "teile/models/vae/trellis_2_texture_vae_bf16.safetensors.part0001",
+     "bytes": 94371840,
+     "sha256": "9694749e71a2c9b3f4611f0a44d3a545ea63c08e4f20febcf4065881249e4435"
+    },
+    {
+     "file": "teile/models/vae/trellis_2_texture_vae_bf16.safetensors.part0002",
+     "bytes": 94371840,
+     "sha256": "edc521c64bc8d3cd23b54e1c7c031c8285a30d074df01920977cb034193dff39"
+    },
+    {
+     "file": "teile/models/vae/trellis_2_texture_vae_bf16.safetensors.part0003",
+     "bytes": 94371840,
+     "sha256": "3a2f70f9dd5b424ed6f9cd8d1d1e18eecaab2f8e50a12bb0de12f9719f536f97"
+    }
+   ]
   }
  ]
 }
