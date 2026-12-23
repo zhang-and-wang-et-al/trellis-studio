@@ -1,0 +1,41 @@
+<UserControl x:Class="TrellisStudio.Views.StudyView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:TrellisStudio">
+  <Grid Margin="0,8,0,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="560" /><ColumnDefinition Width="10" /><ColumnDefinition /></Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,10,0">
+      <Border Style="{StaticResource Card}" Visibility="{Binding IsRating, Converter={StaticResource Not}}"><StackPanel>
+        <TextBlock Text="Arbeitszeit messen" Style="{StaticResource H}" />
+        <TextBlock Style="{StaticResource Help}" Text="Für jeden Arbeitsschritt einmal messen, bei Handarbeit genauso wie bei generierten Modellen. In Pausen anhalten." />
+        <UniformGrid Columns="2">
+          <StackPanel Margin="0,0,8,0"><TextBlock Text="Objekt" Style="{StaticResource Lbl}" /><TextBox Text="{Binding Object, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
+          <StackPanel><TextBlock Text="LOD" Style="{StaticResource Lbl}" /><TextBox Text="{Binding Lod}" /></StackPanel>
+          <StackPanel Margin="0,0,8,0"><TextBlock Text="Methode" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Methods}" SelectedItem="{Binding Method}" HorizontalAlignment="Stretch" /></StackPanel>
+          <StackPanel><TextBlock Text="Arbeitsschritt" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Phases}" SelectedItem="{Binding Phase}" HorizontalAlignment="Stretch" /></StackPanel>
+        </UniformGrid>
+        <TextBlock Text="Notiz" Style="{StaticResource Lbl}" /><TextBox Text="{Binding Note}" />
+        <DockPanel Margin="0,12,0,8"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button Content="Start / Pause" Command="{Binding StartPauseCommand}" /><Button Content="Fertig, speichern" Command="{Binding SaveTimeCommand}" Margin="8,0,0,0" Background="{StaticResource Accent}" Foreground="White" /></StackPanel><TextBlock Text="{Binding Clock}" FontSize="28" FontWeight="SemiBold" /></DockPanel>
+        <DataGrid ItemsSource="{Binding Times}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" MaxHeight="220"><DataGrid.Columns>
+          <DataGridTextColumn Header="Datum" Binding="{Binding Date}" /><DataGridTextColumn Header="Objekt" Binding="{Binding Object}" Width="*" /><DataGridTextColumn Header="Methode" Binding="{Binding Method}" /><DataGridTextColumn Header="LOD" Binding="{Binding Lod}" /><DataGridTextColumn Header="Schritt" Binding="{Binding Phase}" /><DataGridTextColumn Header="Min." Binding="{Binding Minutes, StringFormat='{}{0:0.0}'}" /></DataGrid.Columns></DataGrid>
+      </StackPanel></Border>
+
+      <Border Style="{StaticResource Card}" Visibility="{Binding IsRating, Converter={StaticResource Not}}"><StackPanel>
+        <TextBlock Text="Blindbewertung durch Kollegen" Style="{StaticResource H}" />
+        <TextBlock Style="{StaticResource Help}" Text="Zeigt Modellpaare ohne Namen, in zufälliger Reihenfolge und mit zufälliger Seite. Paare legst du auf der Seite „Vergleichen“ an." />
+        <ItemsControl ItemsSource="{Binding Pairs}" Margin="0,8,0,0"><ItemsControl.ItemTemplate><DataTemplate>
+          <DockPanel Margin="0,3"><Button DockPanel.Dock="Right" Content="Entfernen" Padding="6,1" Command="{Binding DataContext.RemovePairCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" /><TextBlock TextWrapping="Wrap" FontSize="12"><Run Text="{Binding NameA, Mode=OneWay}" /><Run Text="  gegen  " Foreground="Gray" /><Run Text="{Binding NameB, Mode=OneWay}" /></TextBlock></DockPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+        <TextBlock Text="Kürzel der Person (kein echter Name)" Style="{StaticResource Lbl}" /><TextBox Text="{Binding Rater, UpdateSourceTrigger=PropertyChanged}" />
+        <WrapPanel Margin="0,10,0,0"><Button Content="Bewertung starten" Command="{Binding StartRatingCommand}" Background="{StaticResource Accent}" Foreground="White" /><Button Content="Studienordner öffnen" Command="{Binding OpenFolderCommand}" Margin="8,0,0,0" /></WrapPanel>
+      </StackPanel></Border>
+
+      <Border Style="{StaticResource Card}" Visibility="{Binding IsRating, Converter={StaticResource Vis}}"><StackPanel>
+        <TextBlock Text="{Binding RatingTitle}" Style="{StaticResource H}" />
+        <TextBlock Style="{StaticResource Help}" Text="Drehen mit der linken Maustaste, zoomen mit dem Mausrad. Beide Modelle bewegen sich gemeinsam." />
+        <TextBlock Text="Welche Form ist besser?" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Scale}" SelectedItem="{Binding Shape}" HorizontalAlignment="Stretch" />
+        <TextBlock Text="Welches Material wirkt echter?" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Scale}" SelectedItem="{Binding Material}" HorizontalAlignment="Stretch" />
+        <TextBlock Text="Welches würdest du in der Simulation verwenden?" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Yes}" SelectedItem="{Binding Usable}" HorizontalAlignment="Stretch" />
+        <TextBlock Text="Kommentar (freiwillig)" Style="{StaticResource Lbl}" /><TextBox Text="{Binding Comment}" AcceptsReturn="True" MinHeight="60" TextWrapping="Wrap" />
+        <WrapPanel Margin="0,12,0,0"><Button Content="Weiter" Command="{Binding NextPairCommand}" Background="{StaticResource Accent}" Foreground="White" Padding="24,8" /><Button Content="Abbrechen" Command="{Binding StopRatingCommand}" Margin="8,0,0,0" /></WrapPanel>
+      </StackPanel></Border>
+    </StackPanel></ScrollViewer>
+    <l:ModelViewer x:Name="Viewer" Grid.Column="2" />
+  </Grid>
+</UserControl>

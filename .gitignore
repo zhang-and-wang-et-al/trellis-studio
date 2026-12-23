@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+/data/
+/runtime/
+/models/*
+!/models/README.md
+/app/
+/payload/

@@ -1,0 +1,38 @@
+<UserControl x:Class="TrellisStudio.Views.CompareView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:TrellisStudio">
+  <Grid Margin="0,8,0,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="520" /><ColumnDefinition Width="10" /><ColumnDefinition /></Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,10,0">
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <TextBlock Text="Zwei Modelle vergleichen" Style="{StaticResource H}" />
+        <TextBlock Style="{StaticResource Help}" Text="Zum Beispiel LOD0 gegen LOD2, oder ein generiertes Modell gegen dein Handmodell. A ist die Referenz." />
+        <TextBlock Text="A (links, Referenz)" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Items}" SelectedItem="{Binding A}" HorizontalAlignment="Stretch" />
+        <TextBlock Text="B (rechts)" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Items}" SelectedItem="{Binding B}" HorizontalAlignment="Stretch" />
+        <WrapPanel Margin="0,10,0,0"><Button Content="Handmodell laden" Command="{Binding AddHandModelCommand}" ToolTip="GLB, FBX, OBJ, BLEND, STL oder PLY" /><Button Content="A und B tauschen" Command="{Binding SwapCommand}" Margin="8,0" /></WrapPanel>
+        <CheckBox Content="Handmodelle automatisch ausrichten (Lage, Drehung, Größe)" IsChecked="{Binding Align}" Margin="0,8,0,0" />
+        <TextBlock Text="Höhe des Objekts in Metern" Style="{StaticResource Lbl}" /><TextBox Text="{Binding ObjectHeight, UpdateSourceTrigger=LostFocus}" />
+        <TextBlock Text="Entfernungen in Metern (mit ; getrennt)" Style="{StaticResource Lbl}" /><TextBox Text="{Binding DistanceList}" />
+        <Button Content="Vergleichen und speichern" Command="{Binding CompareCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" Margin="0,12,0,0" HorizontalAlignment="Stretch" Padding="10,9" Background="{StaticResource Accent}" Foreground="White" FontWeight="SemiBold" />
+        <ProgressBar IsIndeterminate="True" Margin="0,8,0,0" Visibility="{Binding IsBusy, Converter={StaticResource Vis}}" />
+      </StackPanel></Border>
+      <Border Style="{StaticResource Card}" Visibility="{Binding Summary, Converter={StaticResource Has}}"><StackPanel>
+        <TextBlock Text="Ergebnis" Style="{StaticResource H}" /><TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <DataGrid ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"><DataGrid.Columns>
+          <DataGridTextColumn Header="Merkmal" Binding="{Binding What}" Width="*" /><DataGridTextColumn Header="A" Binding="{Binding A}" Width="*" /><DataGridTextColumn Header="B" Binding="{Binding B}" Width="*" /></DataGrid.Columns>
+          <DataGrid.RowStyle><Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}"><Setter Property="ToolTip" Value="{Binding Help}" /></Style></DataGrid.RowStyle></DataGrid>
+        <TextBlock Text="Sichtbarer Unterschied je Entfernung" Style="{StaticResource Lbl}" Margin="0,14,0,4" />
+        <DataGrid ItemsSource="{Binding Distances}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"><DataGrid.Columns>
+          <DataGridTextColumn Header="Meter" Binding="{Binding Distance}" /><DataGridTextColumn Header="Pixel groß" Binding="{Binding Pixels}" /><DataGridTextColumn Header="Umriss gleich" Binding="{Binding Silhouette, StringFormat='{}{0:0.0} %'}" /><DataGridTextColumn Header="Rand" Binding="{Binding Edge, StringFormat='{}{0:0.0} px'}" />
+          <DataGridTextColumn Header="Bild" Binding="{Binding Color, StringFormat='{}{0:0.0} %'}" /><DataGridTextColumn Header="Einschätzung" Binding="{Binding Verdict}" Width="*" /></DataGrid.Columns></DataGrid>
+        <TextBlock Style="{StaticResource Help}" Margin="0,6,0,0" Text="Gemessen aus 8 Blickrichtungen. „Rand“ ist die mittlere Verschiebung des Umrisses in Pixeln, „Bild“ der Farbunterschied. Die Einschätzung ist eine Faustregel und ersetzt keine Bewertung durch Menschen. Kamera und Bildhöhe stehen in den Einstellungen." />
+        <WrapPanel Margin="0,10,0,0"><Button Content="Zum Bewertungsbogen hinzufügen" Command="{Binding AddToRatingCommand}" /><Button Content="Studienordner öffnen" Command="{Binding OpenStudyFolderCommand}" Margin="8,0,0,0" /></WrapPanel>
+      </StackPanel></Border>
+    </StackPanel></ScrollViewer>
+    <DockPanel Grid.Column="2">
+      <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <ComboBox x:Name="Mode" SelectedIndex="0" SelectionChanged="OnMode" MinWidth="140"><ComboBoxItem Content="Material" Tag="material" /><ComboBoxItem Content="Nur Form" Tag="form" /><ComboBoxItem Content="Facetten" Tag="netz" /><ComboBoxItem Content="Farbe" Tag="farbe" /><ComboBoxItem Content="Rauheit" Tag="rauheit" /><ComboBoxItem Content="Metall" Tag="metall" /><ComboBoxItem Content="Normal Map" Tag="normal" /><ComboBoxItem Content="Verdeckung (AO)" Tag="ao" /></ComboBox>
+        <CheckBox x:Name="Wire" Content="Dreiecke" Click="OnMode" Margin="10,0,0,0" /><CheckBox x:Name="Spin" Content="Drehen" Click="OnSpin" />
+      </WrapPanel>
+      <l:ModelViewer x:Name="Viewer" />
+    </DockPanel>
+  </Grid>
+</UserControl>

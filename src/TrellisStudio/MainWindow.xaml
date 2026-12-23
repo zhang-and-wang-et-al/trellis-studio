@@ -1,0 +1,33 @@
+<Window x:Class="TrellisStudio.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:TrellisStudio.Views" Title="Trellis Studio" Width="1560" Height="960" MinWidth="1150" MinHeight="720" WindowStartupLocation="CenterScreen" Background="#F3F6F8" FontSize="14">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="14,10" Background="#FFF1F0" BorderBrush="#E5A39B" BorderThickness="0,0,0,1" x:Name="MessageBar" Visibility="{Binding Message, Converter={StaticResource Has}}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="Schließen" Click="CloseMessage" VerticalAlignment="Top" />
+        <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto"><TextBox Text="{Binding Message, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" AcceptsReturn="True" /></ScrollViewer>
+      </DockPanel>
+    </Border>
+    <Grid>
+      <TabControl SelectedIndex="{Binding Tab}" Padding="10" Background="Transparent" BorderThickness="0">
+        <TabItem Header="  Erzeugen  "><v:GenerateView x:Name="Generate" /></TabItem>
+        <TabItem Header="  Vergleichen  "><v:CompareView /></TabItem>
+        <TabItem Header="  Studie  "><v:StudyView /></TabItem>
+        <TabItem Header="  Läufe und Export  "><v:RunsView x:Name="RunsPage" /></TabItem>
+        <TabItem Header="  Einstellungen  "><v:SettingsView /></TabItem>
+      </TabControl>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,18,0">
+        <Ellipse Width="11" Height="11" VerticalAlignment="Center" Margin="0,0,7,0">
+          <Ellipse.Style>
+            <Style TargetType="Ellipse"><Setter Property="Fill" Value="#A8B2BC" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding ServerState}" Value="Bereit"><Setter Property="Fill" Value="#2E9E5B" /></DataTrigger>
+                <DataTrigger Binding="{Binding ServerState}" Value="Startet"><Setter Property="Fill" Value="#E0A100" /></DataTrigger>
+                <DataTrigger Binding="{Binding ServerState}" Value="Fehler"><Setter Property="Fill" Value="#C8402F" /></DataTrigger>
+              </Style.Triggers></Style>
+          </Ellipse.Style>
+        </Ellipse>
+        <TextBlock Text="{Binding ServerState, StringFormat='TRELLIS-Dienst: {0}'}" />
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</Window>

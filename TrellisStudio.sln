@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{E3160D6F-566F-486D-8973-4451DDDD9CE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trellis2.Net", "src\Trellis2.Net\Trellis2.Net.csproj", "{E9841C28-CAC1-4602-9B89-74FD6221EE85}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trellis2.Cli", "src\Trellis2.Cli\Trellis2.Cli.csproj", "{18CC0471-3611-47D8-B085-27918E19D1D3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D7A2DDF7-26E5-4889-B3E1-D51051C728A5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trellis2.Net.Tests", "tests\Trellis2.Net.Tests\Trellis2.Net.Tests.csproj", "{7DA52B55-8E21-4AB2-AA7D-9CC50D20A917}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrellisStudio", "src\TrellisStudio\TrellisStudio.csproj", "{95669CEF-EC71-434F-9E51-25B087398326}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UiSmokeTest", "tests\UiSmokeTest\UiSmokeTest.csproj", "{561700C1-FFA2-4DA4-A2C4-13E6B4ADFE3D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E9841C28-CAC1-4602-9B89-74FD6221EE85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E9841C28-CAC1-4602-9B89-74FD6221EE85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E9841C28-CAC1-4602-9B89-74FD6221EE85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E9841C28-CAC1-4602-9B89-74FD6221EE85}.Release|Any CPU.Build.0 = Release|Any CPU
+		{18CC0471-3611-47D8-B085-27918E19D1D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{18CC0471-3611-47D8-B085-27918E19D1D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{18CC0471-3611-47D8-B085-27918E19D1D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{18CC0471-3611-47D8-B085-27918E19D1D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DA52B55-8E21-4AB2-AA7D-9CC50D20A917}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DA52B55-8E21-4AB2-AA7D-9CC50D20A917}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DA52B55-8E21-4AB2-AA7D-9CC50D20A917}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DA52B55-8E21-4AB2-AA7D-9CC50D20A917}.Release|Any CPU.Build.0 = Release|Any CPU
+		{95669CEF-EC71-434F-9E51-25B087398326}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95669CEF-EC71-434F-9E51-25B087398326}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95669CEF-EC71-434F-9E51-25B087398326}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95669CEF-EC71-434F-9E51-25B087398326}.Release|Any CPU.Build.0 = Release|Any CPU
+		{561700C1-FFA2-4DA4-A2C4-13E6B4ADFE3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{561700C1-FFA2-4DA4-A2C4-13E6B4ADFE3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{561700C1-FFA2-4DA4-A2C4-13E6B4ADFE3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{561700C1-FFA2-4DA4-A2C4-13E6B4ADFE3D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E9841C28-CAC1-4602-9B89-74FD6221EE85} = {E3160D6F-566F-486D-8973-4451DDDD9CE3}
+		{18CC0471-3611-47D8-B085-27918E19D1D3} = {E3160D6F-566F-486D-8973-4451DDDD9CE3}
+		{7DA52B55-8E21-4AB2-AA7D-9CC50D20A917} = {D7A2DDF7-26E5-4889-B3E1-D51051C728A5}
+		{95669CEF-EC71-434F-9E51-25B087398326} = {E3160D6F-566F-486D-8973-4451DDDD9CE3}
+		{561700C1-FFA2-4DA4-A2C4-13E6B4ADFE3D} = {D7A2DDF7-26E5-4889-B3E1-D51051C728A5}
+	EndGlobalSection
+EndGlobal

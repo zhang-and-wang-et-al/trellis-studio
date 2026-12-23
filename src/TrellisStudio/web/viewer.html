@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+ html,body{margin:0;height:100%;overflow:hidden;background:#e9ecef;font:13px "Segoe UI",sans-serif;color:#243}
+ #c{display:block;width:100%;height:100%}
+ #info{position:absolute;left:12px;bottom:10px;background:#ffffffd9;padding:5px 10px;border-radius:6px}
+ #hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;color:#6b7785;text-align:center;pointer-events:none;white-space:pre-line}
+ .tag{position:absolute;top:10px;background:#ffffffd9;padding:4px 12px;border-radius:6px;font-weight:600;display:none}
+ #ta{left:12px} #tb{left:calc(50% + 12px)}
+ #split{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./three/three.module.js"}}</script></head>
+<body><canvas id="c"></canvas><div id="split"></div><div id="ta" class="tag"></div><div id="tb" class="tag"></div><div id="info" hidden></div><div id="hint"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from './three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from './three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c'), info = document.getElementById('info'), hint = document.getElementById('hint');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+renderer.toneMapping = THREE.NeutralToneMapping;
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const makeScene = () => { const s = new THREE.Scene(); s.background = new THREE.Color(0xe9ecef); s.environment = env; return s; };
+const scenes = [makeScene(), makeScene()], models = [null, null], camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+camera.position.set(1.6, 0.9, 1.6);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.autoRotateSpeed = 2.5;
+const loader = new GLTFLoader();
+let mode = 'material', wire = false, split = false, token = 0;
+const say = o => window.chrome?.webview?.postMessage(o);
+
+// Every model is scaled to a diagonal of 1 around its own centre, so all models are comparable on screen.
+function normalise(root, matrix) {
+  const g = new THREE.Group();
+  if (matrix) { root.updateMatrixWorld(true); const m = new THREE.Matrix4().fromArray(matrix); const w = new THREE.Group(); w.matrixAutoUpdate = false; w.matrix.copy(m); w.add(root); root = w; }
+  g.add(root); g.updateMatrixWorld(true);
+  return g;
+}
+function fit(g, box) {
+  const c = box.getCenter(new THREE.Vector3()), s = 1 / Math.max(box.getSize(new THREE.Vector3()).length(), 1e-9);
+  g.scale.setScalar(s); g.position.copy(c).multiplyScalar(-s); g.updateMatrixWorld(true);
+}
+async function load(url, matrix) { return normalise((await loader.loadAsync(url)).scene, matrix); }
+function drop(i) {
+  if (!models[i]) return;
+  scenes[i].remove(models[i]);
+  models[i].traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.userData.pbr, o.material]) if (m) { for (const k in m) if (m[k]?.isTexture) m[k].dispose(); m.dispose(); } } });
+  models[i] = null;
+}
+
+function channelMaterial(src, name) {
+  const swizzle = { rauheit: 'vec3(t.g)', metall: 'vec3(t.b)', farbe: 't.rgb', normal: 't.rgb', ao: 'vec3(t.r)' }[name];
+  const map = { rauheit: src.roughnessMap, metall: src.metalnessMap, farbe: src.map, normal: src.normalMap, ao: src.aoMap }[name];
+  if (!map) return new THREE.MeshBasicMaterial({ color: 0xb8bec4 });
+  return new THREE.ShaderMaterial({ side: src.side, uniforms: { m: { value: map } },
+    vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `uniform sampler2D m; varying vec2 u; void main(){vec4 t=texture2D(m,u); gl_FragColor=vec4(${swizzle},1.); ${name === 'farbe' ? '#include <colorspace_fragment>' : ''}}` });
+}
+function applyMode() {
+  for (const g of models) g?.traverse(o => {
+    if (!o.isMesh || o.userData.line) return;
+    o.userData.pbr ??= o.material;
+    const p = o.userData.pbr;
+    if (o.material !== p) o.material.dispose();
+    o.material = mode === 'material' ? p : mode === 'form' ? new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.75, side: p.side, normalMap: p.normalMap })
+      : mode === 'netz' ? new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.8, flatShading: true, side: p.side }) : channelMaterial(p, mode);
+    const old = o.children.find(x => x.userData.line);
+    if (old) { o.remove(old); old.geometry.dispose(); }
+    if (wire) { const l = new THREE.LineSegments(new THREE.WireframeGeometry(o.geometry), new THREE.LineBasicMaterial({ color: 0x1b4f72, transparent: true, opacity: 0.45 })); l.userData.line = true; o.add(l); }
+  });
+}
+
+const LINEAR = Float32Array.from({ length: 256 }, (_, i) => i / 255 <= 0.04045 ? i / 255 / 12.92 : ((i / 255 + 0.055) / 1.055) ** 2.4);
+const encode = x => x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
+
+window.api = {
+  // a, b: {url, label, matrix?}; b = null shows one model. Both share the box of a, so size differences stay visible.
+  async show(a, b, keepCamera, message) {
+    const my = ++token;
+    try {
+      const [ga, gb] = await Promise.all([a ? load(a.url, a.matrix) : null, b ? load(b.url, b.matrix) : null]);
+      if (my !== token) return;
+      drop(0); drop(1);
+      split = !!b;
+      if (ga) { const box = new THREE.Box3().setFromObject(ga, true); fit(ga, box); if (gb) fit(gb, box); scenes[0].add(ga); models[0] = ga; if (gb) { scenes[1].add(gb); models[1] = gb; } }
+      for (const [el, m] of [['ta', a], ['tb', b]]) { const e = document.getElementById(el); e.style.display = m?.label ? 'block' : 'none'; e.textContent = m?.label ?? ''; }
+      document.getElementById('split').style.display = split ? 'block' : 'none';
+      hint.textContent = a ? '' : (message ?? '');
+      if (!keepCamera) api.resetCamera();
+      applyMode();
+      say({ type: 'shown', ok: true });
+    } catch (e) { say({ type: 'shown', ok: false, error: String(e) }); }
+  },
+  setMode(m, w) { mode = m; wire = w; applyMode(); },
+  rotate(on) { controls.autoRotate = on; },
+  message(t) { hint.textContent = t; },
+  resetCamera() { camera.position.set(1.45, 0.8, 1.45); controls.target.set(0, 0, 0); controls.update(); },
+
+  // Difference between two models at a given apparent size: 8 directions around, 20 degrees from above.
+  async measure(id, a, b, sizes) {
+    try {
+      const [ga, gb] = await Promise.all([load(a.url, a.matrix), load(b.url, b.matrix)]);
+      const box = new THREE.Box3().setFromObject(ga, true); fit(ga, box); fit(gb, box);
+      const s = [new THREE.Scene(), new THREE.Scene()]; s[0].add(ga); s[1].add(gb); s.forEach(x => x.environment = env);
+      const cam = new THREE.PerspectiveCamera(20, 1, 0.1, 50), out = [];
+      for (const wanted of sizes) {
+        // Render large, then average down to the real size (in linear light), like a camera sensor would. Rendering
+        // directly at 10 pixels would mostly measure flickering highlights and all-or-nothing edge pixels.
+        const px = Math.max(2, Math.min(1024, Math.round(wanted)));
+        const n = Math.ceil(px * 1.15), f = Math.max(2, Math.ceil(512 / n)), N = n * f;
+        const rt = new THREE.WebGLRenderTarget(N, N, { samples: 4, colorSpace: THREE.SRGBColorSpace }), raw = new Uint8Array(N * N * 4);
+        let inter = 0, union = 0, sum = 0, contour = 0; const dist = 0.5 * n / px / Math.tan(cam.fov * Math.PI / 360);
+        const shrink = scene => {
+          renderer.setRenderTarget(rt); renderer.setClearColor(0x808080, 0); renderer.clear(); renderer.render(scene, cam);
+          renderer.readRenderTargetPixels(rt, 0, 0, N, N, raw);
+          const d = new Float32Array(n * n * 4);
+          for (let y = 0, i = 0; y < N; y++) for (let x = 0, row = Math.floor(y / f) * n; x < N; x++, i += 4) {
+            const o = 4 * (row + Math.floor(x / f)); d[o] += LINEAR[raw[i]]; d[o + 1] += LINEAR[raw[i + 1]]; d[o + 2] += LINEAR[raw[i + 2]]; d[o + 3] += raw[i + 3];
+          }
+          for (let i = 0; i < d.length; i++) d[i] = i % 4 === 3 ? d[i] / (255 * f * f) : encode(d[i] / (f * f));
+          return d;
+        };
+        for (let v = 0; v < 8; v++) {
+          const az = v * Math.PI / 4, el = 20 * Math.PI / 180;
+          cam.position.set(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).multiplyScalar(dist); cam.lookAt(0, 0, 0);
+          const p = shrink(s[0]), q = shrink(s[1]);
+          for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) { const o = 4 * (y * n + x) + 3; contour += Math.hypot(p[o + 4] - p[o], p[o + 4 * n] - p[o]); }
+          for (let i = 0; i < p.length; i += 4) {
+            const hi = Math.max(p[i + 3], q[i + 3]); if (hi === 0) continue;
+            union += hi; inter += Math.min(p[i + 3], q[i + 3]);
+            for (let k = 0; k < 3; k++) sum += (p[i + k] - q[i + k]) ** 2;
+          }
+        }
+        rt.dispose();
+        out.push({ wanted, px, silhouette: union ? 100 * inter / union : 0, edge: contour ? (union - inter) / contour : 0, color: union ? 100 * Math.sqrt(sum / (3 * union)) : 0 });
+      }
+      renderer.setRenderTarget(null);
+      say({ type: 'measured', id, ok: true, out });
+    } catch (e) { renderer.setRenderTarget(null); say({ type: 'measured', id, ok: false, error: String(e) }); }
+  }
+};
+
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); }
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => {
+  controls.update();
+  const w = innerWidth, h = innerHeight, half = split ? w / 2 : w;
+  camera.aspect = half / h; camera.updateProjectionMatrix();
+  renderer.setScissorTest(true);
+  for (let i = 0; i < (split ? 2 : 1); i++) { renderer.setViewport(i * half, 0, half, h); renderer.setScissor(i * half, 0, half, h); renderer.render(scenes[i], camera); }
+  renderer.setScissorTest(false);
+});
+say({ type: 'ready' });
+</script></body></html>

@@ -1,0 +1,44 @@
+<UserControl x:Class="TrellisStudio.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="0,8,0,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="640" /><ColumnDefinition Width="10" /><ColumnDefinition /></Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,10,0">
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <DockPanel><Button DockPanel.Dock="Right" Content="Noch einmal prüfen" Command="{Binding CheckCommand}" /><TextBlock Text="Ist alles da?" Style="{StaticResource H}" /></DockPanel>
+        <ItemsControl ItemsSource="{Binding Checks}"><ItemsControl.ItemTemplate><DataTemplate><DockPanel Margin="0,2"><TextBlock Text="{Binding Mark}" Width="22" FontWeight="Bold" /><TextBlock Text="{Binding Text}" TextWrapping="Wrap" /></DockPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+      </StackPanel></Border>
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <TextBlock Text="Grafikkarte und Dienst" Style="{StaticResource H}" />
+        <TextBlock Text="Grafikkarte" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding Gpus}" SelectedValuePath="Index" DisplayMemberPath="Name" SelectedValue="{Binding O.Gpu}" HorizontalAlignment="Stretch" />
+        <TextBlock Style="{StaticResource Help}" Text="TRELLIS.2 nutzt eine Karte. Bei zwei Karten die wählen, an der kein Monitor hängt." />
+        <TextBlock Text="Speicherverhalten" Style="{StaticResource Lbl}" /><ComboBox ItemsSource="{Binding VramModes}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding O.VramMode}" HorizontalAlignment="Stretch" />
+        <TextBlock Text="Grafikspeicher für andere Programme freihalten (GB, 0 = automatisch)" Style="{StaticResource Lbl}" /><TextBox Text="{Binding O.ReserveVramGb, UpdateSourceTrigger=LostFocus}" />
+        <CheckBox Content="Möglichst wiederholbar rechnen (langsamer)" IsChecked="{Binding O.Deterministic}" Margin="0,8,0,0" />
+        <CheckBox Content="Dienst beim Programmstart mitstarten" IsChecked="{Binding O.StartServerWithApp}" />
+        <TextBlock Text="Port" Style="{StaticResource Lbl}" /><TextBox Text="{Binding O.Port, UpdateSourceTrigger=LostFocus}" />
+        <TextBlock Text="Weitere Startoptionen (nur für Kenner)" Style="{StaticResource Lbl}" /><TextBox Text="{Binding O.ExtraArguments}" />
+        <WrapPanel Margin="0,10,0,0"><Button Content="Dienst neu starten" Command="{Binding RestartCommand}" /><Button Content="Dienst beenden" Command="{Binding StopCommand}" Margin="8,0" /></WrapPanel>
+      </StackPanel></Border>
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <TextBlock Text="SAM (Platzhalter)" Style="{StaticResource H}" />
+        <TextBlock Style="{StaticResource Help}" Text="Befehl eurer SAM-Installation. {image}, {points} und {mask} werden durch Dateipfade ersetzt. Anleitung: sam_adapter\README.md" />
+        <TextBox Text="{Binding O.SamCommand}" Margin="0,6,0,0" TextWrapping="Wrap" />
+      </StackPanel></Border>
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <TextBlock Text="Kamera der Simulation" Style="{StaticResource H}" />
+        <TextBlock Style="{StaticResource Help}" Text="Daraus wird berechnet, wie groß ein Objekt in einer bestimmten Entfernung auf dem Bildschirm ist." />
+        <TextBlock Text="Senkrechter Blickwinkel in Grad" Style="{StaticResource Lbl}" /><TextBox Text="{Binding O.CameraFov, UpdateSourceTrigger=LostFocus}" />
+        <TextBlock Text="Bildhöhe in Pixeln" Style="{StaticResource Lbl}" /><TextBox Text="{Binding O.ScreenHeight, UpdateSourceTrigger=LostFocus}" />
+      </StackPanel></Border>
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <TextBlock Text="Ordner" Style="{StaticResource H}" />
+        <TextBlock Text="Laufzeitumgebung" Style="{StaticResource Lbl}" /><DockPanel><Button DockPanel.Dock="Right" Content="Wählen" Command="{Binding BrowseCommand}" CommandParameter="Runtime" Margin="8,0,0,0" /><TextBox Text="{Binding O.RuntimeFolder}" /></DockPanel><TextBlock Style="{StaticResource Help}" Text="Leer = runtime\ComfyUI_windows_portable im Hauptordner." />
+        <TextBlock Text="Modelle" Style="{StaticResource Lbl}" /><DockPanel><Button DockPanel.Dock="Right" Content="Wählen" Command="{Binding BrowseCommand}" CommandParameter="Models" Margin="8,0,0,0" /><TextBox Text="{Binding O.ModelsFolder}" /></DockPanel><TextBlock Style="{StaticResource Help}" Text="Leer = models im Hauptordner." />
+        <TextBlock Text="Zusätzlicher Ordner für DINOv3" Style="{StaticResource Lbl}" /><DockPanel><Button DockPanel.Dock="Right" Content="Wählen" Command="{Binding BrowseCommand}" CommandParameter="Dino" Margin="8,0,0,0" /><TextBox Text="{Binding O.DinoFolder}" /></DockPanel><TextBlock Style="{StaticResource Help}" Text="Nur nötig, wenn die Datei woanders liegt." />
+        <TextBlock Text="Daten und Ergebnisse" Style="{StaticResource Lbl}" /><DockPanel><Button DockPanel.Dock="Right" Content="Wählen" Command="{Binding BrowseCommand}" CommandParameter="Data" Margin="8,0,0,0" /><TextBox Text="{Binding O.DataFolder}" /></DockPanel><TextBlock Style="{StaticResource Help}" Text="Leer = data im Hauptordner. Gilt nach einem Neustart des Programms." />
+        <TextBlock Text="Blender" Style="{StaticResource Lbl}" /><DockPanel><Button DockPanel.Dock="Right" Content="Wählen" Command="{Binding BrowseCommand}" CommandParameter="Blender" Margin="8,0,0,0" /><TextBox Text="{Binding O.BlenderExe}" /></DockPanel><TextBlock Style="{StaticResource Help}" Text="Leer = automatisch suchen." />
+        </StackPanel></Border>
+      <Button Content="Einstellungen speichern" Command="{Binding SaveCommand}" HorizontalAlignment="Stretch" Padding="10,9" Background="{StaticResource Accent}" Foreground="White" FontWeight="SemiBold" />
+    </StackPanel></ScrollViewer>
+    <DockPanel Grid.Column="2"><TextBlock DockPanel.Dock="Top" Text="Protokoll" Style="{StaticResource H}" /><ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"><ItemsControl ItemsSource="{Binding App.Log}" FontFamily="Consolas" FontSize="12" /></ScrollViewer></DockPanel>
+  </Grid>
+</UserControl>
