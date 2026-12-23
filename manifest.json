@@ -216,6 +216,34 @@
      "sha256": "16109f804568c1079b6b8f5f9f860f4e887827d9509d89f2db80b78941f67da8"
     }
    ]
+  },
+  {
+   "path": "models/clip_vision/dino_v3_vit_l.safetensors",
+   "bytes": 1212559808,
+   "sha256": "",
+   "complete": false,
+   "parts": [
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0000",
+     "bytes": 94371840,
+     "sha256": "51b0f9eff30fa2a56a4d56ddd440cb44fa05f4e9dbcca39e9439c38ace3dc21d"
+    },
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0001",
+     "bytes": 94371840,
+     "sha256": "b603e53471ebd6689c6702fe241fe5c187512242d1ee83532ba9131b44dcbfb4"
+    },
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0002",
+     "bytes": 94371840,
+     "sha256": "b67d2cc25992ab63f105e6b55a3e3a82d5b5aa788e7381ba08f398edad26728d"
+    },
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0003",
+     "bytes": 94371840,
+     "sha256": "2cb111de22403ae2a4af29f4c6d973e2b205b104901fe21166ab80472a0cb0dd"
+    }
+   ]
   }
  ]
 }
