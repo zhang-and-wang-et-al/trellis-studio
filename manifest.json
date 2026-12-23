@@ -262,6 +262,26 @@
      "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0007",
      "bytes": 94371840,
      "sha256": "ef3a8c17ba9ddf04a89031e9c4effa08e19e30bad357f7a0bbe44b77ee893a80"
+    },
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0008",
+     "bytes": 94371840,
+     "sha256": "63e890daafac7d96a0055c8cf3de45f1020b68b8a09971d959274355b9c3c63b"
+    },
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0009",
+     "bytes": 94371840,
+     "sha256": "bf844ec4accf56b448f72efecd163edb2a70b82b5dfbfb6b31163a576d3d3142"
+    },
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0010",
+     "bytes": 94371840,
+     "sha256": "9d2fa001db39763ac2e89bb98de6253e9abd88be2bcc59e4dfe2ae5b6c1f36e6"
+    },
+    {
+     "file": "teile/models/clip_vision/dino_v3_vit_l.safetensors.part0011",
+     "bytes": 94371840,
+     "sha256": "8e2e63716c4d3a77a6cd28756fcd1f8393e8b13afe49891cff1b889a2b0c61d0"
     }
    ]
   }
