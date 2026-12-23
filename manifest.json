@@ -152,8 +152,8 @@
   {
    "path": "models/vae/trellis_2_shape_vae_bf16.safetensors",
    "bytes": 1095844024,
-   "sha256": "",
-   "complete": false,
+   "sha256": "de0cb4949a76c59ee5c091a995a69bcc8c51d5aeda939f0c641a50d2a72341f4",
+   "complete": true,
    "parts": [
     {
      "file": "teile/models/vae/trellis_2_shape_vae_bf16.safetensors.part0000",
@@ -194,6 +194,26 @@
      "file": "teile/models/vae/trellis_2_shape_vae_bf16.safetensors.part0007",
      "bytes": 94371840,
      "sha256": "ce870fcde8f5fa37b7a042e0ff9f500b96a480958508a885d4e480b66fd89529"
+    },
+    {
+     "file": "teile/models/vae/trellis_2_shape_vae_bf16.safetensors.part0008",
+     "bytes": 94371840,
+     "sha256": "2eb8878ef9bf6c6b36c8a78482a6d931b61e3954228ae22bf86dc0389a240d48"
+    },
+    {
+     "file": "teile/models/vae/trellis_2_shape_vae_bf16.safetensors.part0009",
+     "bytes": 94371840,
+     "sha256": "ff1884f205a0c3ec6d36c5a23ccbcd97be20c75d5560398761518aa819d0e73e"
+    },
+    {
+     "file": "teile/models/vae/trellis_2_shape_vae_bf16.safetensors.part0010",
+     "bytes": 94371840,
+     "sha256": "7d341ad2247f3b7079af2c7d31fce3b14b2e2e733c7af39f4fcb9307b6380749"
+    },
+    {
+     "file": "teile/models/vae/trellis_2_shape_vae_bf16.safetensors.part0011",
+     "bytes": 57753784,
+     "sha256": "16109f804568c1079b6b8f5f9f860f4e887827d9509d89f2db80b78941f67da8"
     }
    ]
   }
