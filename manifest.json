@@ -13,6 +13,19 @@
      "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e"
     }
    ]
+  },
+  {
+   "path": "models/lizenzen/TRELLIS.2_LICENSE.txt",
+   "bytes": 1140,
+   "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+   "complete": true,
+   "parts": [
+    {
+     "file": "teile/models/lizenzen/TRELLIS.2_LICENSE.txt.part0000",
+     "bytes": 1140,
+     "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+    }
+   ]
   }
  ]
 }
