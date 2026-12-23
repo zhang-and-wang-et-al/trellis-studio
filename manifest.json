@@ -575,6 +575,26 @@
      "file": "teile/models/diffusion_models/trellis_2_bf16.safetensors.part0055",
      "bytes": 94371840,
      "sha256": "8da4cf9813f1916dcdd2da273d89a4aa5222108654b6c6171da46cd5964e547d"
+    },
+    {
+     "file": "teile/models/diffusion_models/trellis_2_bf16.safetensors.part0056",
+     "bytes": 94371840,
+     "sha256": "bb7ac8415e1795fa556b4d8e1c0979acd266d5d93bfd14075c65ae75976c556e"
+    },
+    {
+     "file": "teile/models/diffusion_models/trellis_2_bf16.safetensors.part0057",
+     "bytes": 94371840,
+     "sha256": "2b5d143281d5acd2499ba6c99640226de31fddf4857913112422caa82083ec91"
+    },
+    {
+     "file": "teile/models/diffusion_models/trellis_2_bf16.safetensors.part0058",
+     "bytes": 94371840,
+     "sha256": "09888cd9405df895799d13c2593640748ce705b2b7a9850660e76c9c01adf4dc"
+    },
+    {
+     "file": "teile/models/diffusion_models/trellis_2_bf16.safetensors.part0059",
+     "bytes": 94371840,
+     "sha256": "490b02999125d19f376335e9d9453a0c94f779e8cd28ac78de57ac937239427f"
     }
    ]
   }
