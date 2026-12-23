@@ -26,6 +26,19 @@
      "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
     }
    ]
+  },
+  {
+   "path": "models/lizenzen/BiRefNet_LICENSE.txt",
+   "bytes": 1066,
+   "sha256": "92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb",
+   "complete": true,
+   "parts": [
+    {
+     "file": "teile/models/lizenzen/BiRefNet_LICENSE.txt.part0000",
+     "bytes": 1066,
+     "sha256": "92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb"
+    }
+   ]
   }
  ]
 }
