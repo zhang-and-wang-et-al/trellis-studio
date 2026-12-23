@@ -1,0 +1,18 @@
+{
+ "part_bytes": 94371840,
+ "files": [
+  {
+   "path": "models/lizenzen/DINOv3_LICENSE.md",
+   "bytes": 7503,
+   "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e",
+   "complete": true,
+   "parts": [
+    {
+     "file": "teile/models/lizenzen/DINOv3_LICENSE.md.part0000",
+     "bytes": 7503,
+     "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e"
+    }
+   ]
+  }
+ ]
+}
