@@ -847,6 +847,19 @@
      "sha256": "4c93b06647ba74c1f41644d2b709d8b698002a7c0a13f3a95d77ec0ebb962f46"
     }
    ]
+  },
+  {
+   "path": "app/TrellisStudio.zip",
+   "bytes": 68151941,
+   "sha256": "9115cb403114e38f1fe7417ee55f498470cd2c93cd0578d5e7e42157e070b881",
+   "complete": true,
+   "parts": [
+    {
+     "file": "teile/app/TrellisStudio.zip.part0000",
+     "bytes": 68151941,
+     "sha256": "9115cb403114e38f1fe7417ee55f498470cd2c93cd0578d5e7e42157e070b881"
+    }
+   ]
   }
  ]
 }
