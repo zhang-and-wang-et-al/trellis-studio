@@ -906,6 +906,26 @@
      "file": "teile/runtime/ComfyUI_windows_portable_nvidia.7z.part0007",
      "bytes": 94371840,
      "sha256": "73e084820a0e59e72cc7df7e491f30fdfd65eee658d5938fa6b6466e03ab583b"
+    },
+    {
+     "file": "teile/runtime/ComfyUI_windows_portable_nvidia.7z.part0008",
+     "bytes": 94371840,
+     "sha256": "d75d3d5832428f6866b997537dd7e10ef15b7077046032b4331763655eaa20da"
+    },
+    {
+     "file": "teile/runtime/ComfyUI_windows_portable_nvidia.7z.part0009",
+     "bytes": 94371840,
+     "sha256": "83be8acca7cb863589f9ca8fe9322913f58e82fb6ca0132916ce88578cb21485"
+    },
+    {
+     "file": "teile/runtime/ComfyUI_windows_portable_nvidia.7z.part0010",
+     "bytes": 94371840,
+     "sha256": "4e7133bc5db47a8d36b0641e2016ff89718ec8de968d71384ce2d02b8096a690"
+    },
+    {
+     "file": "teile/runtime/ComfyUI_windows_portable_nvidia.7z.part0011",
+     "bytes": 94371840,
+     "sha256": "662d7585ae218518d2e9dcbcf8ffaa2e4d21f6783bc6d4efa92ecf11f728d4da"
     }
    ]
   }
