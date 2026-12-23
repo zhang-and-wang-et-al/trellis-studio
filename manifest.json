@@ -52,6 +52,34 @@
      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
     }
    ]
+  },
+  {
+   "path": "models/background_removal/birefnet.safetensors",
+   "bytes": 444473596,
+   "sha256": "",
+   "complete": false,
+   "parts": [
+    {
+     "file": "teile/models/background_removal/birefnet.safetensors.part0000",
+     "bytes": 94371840,
+     "sha256": "7fdc282e774fa57e6d9b12d5f7b77ac383c1ebecb3e4aa48d2d6461e2523343f"
+    },
+    {
+     "file": "teile/models/background_removal/birefnet.safetensors.part0001",
+     "bytes": 94371840,
+     "sha256": "51662a6a8fe8b7ee406e202b31fe821f9adc79d3d5ec7b80aa6c0a4725bf26dd"
+    },
+    {
+     "file": "teile/models/background_removal/birefnet.safetensors.part0002",
+     "bytes": 94371840,
+     "sha256": "340f1a0604138cb58ee198f91893f6279c013663f4d5351f3b028499acb63426"
+    },
+    {
+     "file": "teile/models/background_removal/birefnet.safetensors.part0003",
+     "bytes": 94371840,
+     "sha256": "689187d7c9b9b42e9a483a05e74481dc2f3cf172d613ef590018c0eca5011ec9"
+    }
+   ]
   }
  ]
 }
