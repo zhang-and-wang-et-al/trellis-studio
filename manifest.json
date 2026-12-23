@@ -56,8 +56,8 @@
   {
    "path": "models/background_removal/birefnet.safetensors",
    "bytes": 444473596,
-   "sha256": "",
-   "complete": false,
+   "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154",
+   "complete": true,
    "parts": [
     {
      "file": "teile/models/background_removal/birefnet.safetensors.part0000",
@@ -78,6 +78,11 @@
      "file": "teile/models/background_removal/birefnet.safetensors.part0003",
      "bytes": 94371840,
      "sha256": "689187d7c9b9b42e9a483a05e74481dc2f3cf172d613ef590018c0eca5011ec9"
+    },
+    {
+     "file": "teile/models/background_removal/birefnet.safetensors.part0004",
+     "bytes": 66986236,
+     "sha256": "46b7a747c2f217d9dad05d70bfdce673d1c4cc73e307db6723fef1b839741017"
     }
    ]
   }
