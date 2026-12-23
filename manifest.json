@@ -39,6 +39,19 @@
      "sha256": "92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb"
     }
    ]
+  },
+  {
+   "path": "models/lizenzen/ComfyUI_LICENSE.txt",
+   "bytes": 35823,
+   "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+   "complete": true,
+   "parts": [
+    {
+     "file": "teile/models/lizenzen/ComfyUI_LICENSE.txt.part0000",
+     "bytes": 35823,
+     "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    }
+   ]
   }
  ]
 }
